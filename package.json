@@ -1,0 +1,163 @@
+{
+  "name": "scratch-todo",
+  "displayName": "Scratch Todo",
+  "description": "Quick todo and scratch notes with categories that follow you across local and remote workspaces",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "scratch-todo-container",
+          "title": "Scratch Todo",
+          "icon": "resources/todo-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "scratch-todo-container": [
+        {
+          "id": "scratchTodoView",
+          "name": "Todo List"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "scratchTodo.addTodo",
+        "title": "Scratch Todo: Add Todo",
+        "icon": "$(add)"
+      },
+      {
+        "command": "scratchTodo.toggleComplete",
+        "title": "Scratch Todo: Toggle Complete",
+        "icon": "$(check)"
+      },
+      {
+        "command": "scratchTodo.removeTodo",
+        "title": "Scratch Todo: Remove Todo",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "scratchTodo.toggleShowCompleted",
+        "title": "Scratch Todo: Toggle Show Completed",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "scratchTodo.editNotes",
+        "title": "Scratch Todo: Edit Notes",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "scratchTodo.manageCategories",
+        "title": "Scratch Todo: Manage Categories",
+        "icon": "$(tag)"
+      },
+      {
+        "command": "scratchTodo.filterCategories",
+        "title": "Scratch Todo: Filter by Category",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "scratchTodo.export",
+        "title": "Scratch Todo: Export Todos",
+        "icon": "$(export)"
+      },
+      {
+        "command": "scratchTodo.import",
+        "title": "Scratch Todo: Import Todos",
+        "icon": "$(desktop-download)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "scratchTodo.addTodo",
+        "key": "ctrl+shift+t",
+        "mac": "cmd+shift+t"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "scratchTodo.addTodo",
+          "when": "view == scratchTodoView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "scratchTodo.filterCategories",
+          "when": "view == scratchTodoView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "scratchTodo.toggleShowCompleted",
+          "when": "view == scratchTodoView && scratchTodo.showingCompleted",
+          "group": "navigation@3",
+          "icon": "$(eye)"
+        },
+        {
+          "command": "scratchTodo.toggleShowCompleted",
+          "when": "view == scratchTodoView && !scratchTodo.showingCompleted",
+          "group": "navigation@3",
+          "icon": "$(eye-closed)"
+        },
+        {
+          "command": "scratchTodo.manageCategories",
+          "when": "view == scratchTodoView",
+          "group": "1_manage@1"
+        },
+        {
+          "command": "scratchTodo.export",
+          "when": "view == scratchTodoView",
+          "group": "2_import_export@1"
+        },
+        {
+          "command": "scratchTodo.import",
+          "when": "view == scratchTodoView",
+          "group": "2_import_export@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "scratchTodo.toggleComplete",
+          "when": "view == scratchTodoView && viewItem == todoItem",
+          "group": "inline@1"
+        },
+        {
+          "command": "scratchTodo.editNotes",
+          "when": "view == scratchTodoView && viewItem == todoItem",
+          "group": "inline@2"
+        },
+        {
+          "command": "scratchTodo.removeTodo",
+          "when": "view == scratchTodoView && viewItem == todoItem",
+          "group": "inline@3"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "20.x",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
+  }
+}
