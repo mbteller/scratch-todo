@@ -26,6 +26,12 @@ A powerful yet lightweight todo and scratch notes extension for VS Code that fol
 
 Or click the `+` icon in the Scratch Todo view title bar.
 
+Category Selection: <img src="screenshots/category_selection.png" alt="Category Selection Image" width="500">
+
+Item Entry: <img src="screenshots/item_entry.png" alt="Item Entry Image" width="500">
+
+Item Management: <img src="screenshots/todo_management.png" alt="Management Image" width="500">
+
 ### Managing Todos
 - **Complete/Uncomplete**: Click the checkmark icon next to any todo
 - **Add/Edit Notes**: Click the edit icon to open a rich text editor for multi-line notes
